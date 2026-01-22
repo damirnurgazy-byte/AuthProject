@@ -1,0 +1,68 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AuthProject</title>
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav>
+        <div>
+            <h2 style="margin: 0; color: var(--accent-color);">AuthProject</h2>
+        </div>
+        <div class="nav-links">
+            {% if user.is_authenticated %}
+                {% if user.avatar %}
+                    <img src="{{ user.avatar.url }}" alt="Avatar" style="width: 40px; height: 40px; border-radius: 50%; object-fit: cover;">
+                {% else %}
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">{{ user.username|first }}</div>
+                {% endif %}
+                <span style="color: var(--text-secondary);">{{ user.username }}</span>
+                <a href="{% url 'logout' %}">Выйти</a>
+            {% else %}
+                <a href="{% url 'register' %}">Зарегистрироваться</a>
+                <a href="{% url 'login' %}">Войти</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <!-- Основной контент -->
+    <div class="container">
+        {% if user.is_authenticated %}
+            <div class="card" style="text-align: center; margin-top: var(--spacing-lg);">
+                <h1 style="margin-top: 0;">Добро пожаловать, {{ user.username }}! 🎉</h1>
+                <p style="color: var(--text-secondary); margin-bottom: var(--spacing-lg);">Вы успешно авторизованы в системе</p>
+            </div>
+        {% endif %}
+
+        <!-- Список пользователей -->
+        <div class="users-container">
+            <h2 style="text-align: center; margin-top: 0;">👥 Список пользователей</h2>
+            {% if users %}
+                <ul style="list-style: none; padding: 0;">
+                    {% for user in users %}
+                        <li style="border-left: 3px solid var(--accent-color); padding: var(--spacing-md); margin-bottom: var(--spacing-sm); background: rgba(99, 102, 241, 0.1); display: flex; align-items: center; gap: 15px;">
+                            {% if user.avatar %}
+                                <img src="{{ user.avatar.url }}" alt="Avatar" style="width: 50px; height: 50px; border-radius: 50%; object-fit: cover;">
+                            {% else %}
+                                <div style="width: 50px; height: 50px; border-radius: 50%; background: var(--accent-color); display: flex; align-items: center; justify-content: center; color: white; font-weight: bold;">{{ user.username|first }}</div>
+                            {% endif %}
+                            <div>
+                                <strong>{{ user.username }}</strong>
+                                {% if user.email %}
+                                    <p style="margin: var(--spacing-xs) 0 0 0; color: var(--text-secondary);">{{ user.email }}</p>
+                                {% endif %}
+                            </div>
+                        </li>
+                    {% endfor %}
+                </ul>
+            {% else %}
+                <p style="text-align: center; color: var(--text-secondary);">Нет пользователей в системе</p>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>
